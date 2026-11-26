@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c1c1c;--card:#262626;--line:#3a3a3a;--gold:#f5b800;--text:#f4efe4;--mute:#b5ae9f;--red:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{background:var(--bg) radial-gradient(circle at 20% 0,#2a2a2a,transparent 60%);color:var(--text);font:400 17px/1.45 Poppins,system-ui,sans-serif;padding-bottom:92px}
+header{text-align:center;padding:28px 16px 16px}
+header h1{font:700 34px/1.15 'Playfair Display',Georgia,serif;color:var(--gold)}
+header p{color:var(--mute);margin-top:6px;font-size:15px}
+.promo{margin:12px 16px 0;padding:10px;border:1px dashed var(--gold);border-radius:8px;text-align:center;font-weight:600;color:var(--gold)}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--gold);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:500 15px Poppins,sans-serif;cursor:pointer}
+nav button.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+section{padding-top:24px}
+h2{font:700 26px 'Playfair Display',Georgia,serif;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.item{padding:14px 0;border-bottom:1px dashed var(--line)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.name{font-weight:600;font-size:19px}
+.price{font-weight:700;font-size:19px;color:var(--gold);white-space:nowrap}
+.desc{color:var(--mute);font-size:14.5px;margin-top:2px}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;margin:6px 6px 0 0}
+.chef{background:var(--gold);color:#111}
+.fam{background:var(--red);color:#fff}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,20,20,.96);border-top:2px solid var(--gold)}
+.bar a{flex:1;text-align:center;text-decoration:none;font:600 17px Poppins,sans-serif;padding:14px 8px;border-radius:10px}
+#call{background:var(--gold);color:#111}
+#wa{background:#25d366;color:#07240f}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="shop"></h1>
+  <p id="tag"></p>
+</header>
+<div class="promo" id="promo"></div>
+<nav id="tabs" aria-label="Menu categories"></nav>
+<main id="menu"></main>
+<footer id="foot"></footer>
+
+<div class="bar">
+  <a id="call" href="#">Call to order</a>
+  <a id="wa" href="#">WhatsApp</a>
+</div>
+
+<script>
+/* ===== EDIT THIS PART ===== */
+const SHOP = {
+  name: "Your Shop Name",            // shop name
+  tagline: "Fresh food · Botad",     // short line under the name
+  phone: "+911234567890",            // for Call button (with country code)
+  whatsapp: "911234567890",          // WhatsApp number, digits only
+  currency: "₹",
+  promo: "Free delivery · Call +91 12345 67890",   // leave "" to hide
+  note: "All prices exclusive of taxes"
+};
+
+// badge: "chef" = Chef's Special, "family" = Family size. desc can be "".
+const MENU = [
+  { category: "Main Course", items: [
+    { name: "Fried Rice",        desc: "Wok-tossed rice with vegetables and spices", price: 10 },
+    { name: "Sirloin Steak",     desc: "Juicy grilled cut with house sauce", price: 11, badge: ["chef"] },
+    { name: "Spicy Chicken",     desc: "Chicken in a hot, tangy masala glaze", price: 12 },
+    { name: "Grilled Salmon Fish", desc: "Fresh salmon, flame grilled with herbs", price: 13, badge: ["chef"] },
+    { name: "Deep Bake Goose",   desc: "Whole slow-baked goose, serves the table", price: 14, badge: ["chef","family"] }
+  ]},
+  { category: "Appetizers", items: [
+    { name: "Avocado Toast",     desc: "Crisp toast topped with fresh avocado", price: 10 },
+    { name: "Spaghetti Pasta",   desc: "Classic spaghetti in rich sauce", price: 11 },
+    { name: "Chicken Pie",       desc: "Flaky pastry with creamy chicken filling", price: 12 },
+    { name: "Fish Sandwich",     desc: "Crumbed fish fillet in a soft bun", price: 13 },
+    { name: "Vegetable Salad",   desc: "Fresh seasonal vegetables", price: 14 }
+  ]},
+  { category: "Drinks", items: [
+    { name: "Mineral Water",     desc: "", price: 10 },
+    { name: "Jasmine Tea",       desc: "Fragrant hot tea", price: 11 },
+    { name: "Lemonade",          desc: "Fresh and chilled", price: 12 },
+    { name: "Fresh Juice",       desc: "Pressed fruit juice", price: 13 },
+    { name: "Smoothie",          desc: "Thick blended fruit smoothie", price: 14 }
+  ]},
+  { category: "Burgers & Sandwiches", items: [
+    { name: "Cheeseburger",      desc: "Beef patty, melted cheese, fresh bun", price: 34 },
+    { name: "Cheese Sandwich",   desc: "Grilled sandwich with melted cheese", price: 22 },
+    { name: "Chicken Burgers",   desc: "Crispy chicken patty with sauce", price: 24 },
+    { name: "Spicy Chicken",     desc: "Fiery fried chicken pieces", price: 33, badge: ["family"] },
+    { name: "Hot Dog",           desc: "Sausage in a soft roll", price: 23 }
+  ]},
+  { category: "Starters & Sides", items: [
+    { name: "Fruit Salad",       desc: "Seasonal fruits", price: 13 },
+    { name: "Cocktails",         desc: "House mixed drinks", price: 12 },
+    { name: "Nuggets",           desc: "Golden crunchy bites", price: 14 },
+    { name: "Sandwich",          desc: "Fresh house sandwich", price: 13 },
+    { name: "French Fries",      desc: "Hot, crisp and salted", price: 15, badge: ["family"] }
+  ]},
+  { category: "Beverages", items: [
+    { name: "Milk Shake",        desc: "Thick and creamy", price: 34 },
+    { name: "Iced Tea",          desc: "", price: 22 },
+    { name: "Orange Juice",      desc: "Fresh squeezed", price: 24 },
+    { name: "Lemon Tea",         desc: "", price: 33 },
+    { name: "Iced Coffee",       desc: "", price: 23 }
+  ]}
+];
+/* ===== END EDIT ===== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug = (s, i) => 'c' + i;
+
+document.title = SHOP.name + " – Menu";
+$('shop').textContent = SHOP.name;
+$('tag').textContent = SHOP.tagline;
+if (SHOP.promo) $('promo').textContent = SHOP.promo; else $('promo').hidden = true;
+$('foot').textContent = SHOP.note;
+$('call').href = 'tel:' + SHOP.phone;
+$('wa').href = 'https://wa.me/' + SHOP.whatsapp + '?text=' + encodeURIComponent('Hi, I would like to order from ' + SHOP.name);
+
+const badges = { chef: ["chef", "Chef's Special"], family: ["fam", "Family"] };
+let tabs = '', html = '';
+MENU.forEach((c, i) => {
+  tabs += `<button data-t="${slug(c.category,i)}">${esc(c.category)}</button>`;
+  html += `<section id="${slug(c.category,i)}"><h2>${esc(c.category)}</h2>`;
+  c.items.forEach(it => {
+    const b = (it.badge || []).map(k => `<span class="badge ${badges[k][0]}">${badges[k][1]}</span>`).join('');
+    html += `<div class="item"><div class="row"><span class="name">${esc(it.name)}</span><span class="price">${SHOP.currency}${esc(it.price)}</span></div>` +
+      (it.desc ? `<p class="desc">${esc(it.desc)}</p>` : '') + (b ? `<div>${b}</div>` : '') + `</div>`;
+  });
+  html += `</section>`;
+});
+$('tabs').innerHTML = tabs;
+$('menu').innerHTML = html;
+
+const btns = [...document.querySelectorAll('#tabs button')];
+btns.forEach(b => b.onclick = () => $(b.dataset.t).scrollIntoView());
+const secs = [...document.querySelectorAll('section')];
+function mark(){
+  let cur = 0;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 160) cur = i; });
+  btns.forEach((b, i) => b.classList.toggle('on', i === cur));
+  btns[cur].scrollIntoView({inline:'center', block:'nearest'});
+}
+let t; addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, {passive:true});
+mark();
+</script>
+</body>
+</html>
